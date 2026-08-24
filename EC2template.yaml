@@ -1,0 +1,14 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Description: Launch EC2 instance using CloudFormation
+
+Resources:
+  ShivuEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: '{{resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}}'
+      InstanceType: t3.micro
+      KeyName: aws_login.pem
+      Tags:
+        - Key: Name
+          Value: shivu-cft-ec2-demo
